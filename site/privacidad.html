@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Política de privacidad | DIO</title>
+    <meta name="description" content="Política de tratamiento de datos personales del formulario comercial de DIO.">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] }, colors: { brand: { 600: '#6128D6', 700: '#5420BE' } } } } };
+        (function () {
+            var saved = localStorage.getItem('dio-theme');
+            var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (saved === 'dark' || (!saved && prefersDark)) document.documentElement.classList.add('dark');
+        })();
+    </script>
+</head>
+<body class="bg-zinc-50 dark:bg-zinc-950 text-zinc-800 dark:text-zinc-200 font-sans antialiased">
+    <header class="border-b border-zinc-200 dark:border-zinc-800 bg-white/90 dark:bg-zinc-950/90">
+        <div class="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2" aria-label="DIO, inicio">
+                <img src="assets/logo-dio.svg" alt="" width="100" height="36" class="h-8 w-auto">
+            </a>
+            <a href="index.html#suscripcion" class="text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 px-3.5 py-2 rounded-xl">Armar suscripción</a>
+        </div>
+    </header>
+    <main class="max-w-3xl mx-auto px-4 py-12 space-y-6">
+        <p class="text-xs font-semibold uppercase tracking-wider text-brand-600">Ley 1581 de 2012</p>
+        <h1 class="text-3xl font-bold text-zinc-950 dark:text-white">Política de tratamiento de datos personales</h1>
+        <p>Esta política describe cómo se tratan los datos que envías a través del formulario comercial de DIO. El responsable del tratamiento es el titular comercial de la marca DIO. La razón social, el NIT y el domicilio se completarán con los datos societarios definitivos antes de la publicación en producción.</p>
+        <h2 class="text-xl font-bold text-zinc-950 dark:text-white">Finalidad</h2>
+        <p>Los datos se usan para contacto comercial, preparación de una demo o un diagnóstico, y seguimiento de la solicitud. No se usan para vender bases de datos ni para fines distintos a esa conversación comercial.</p>
+        <h2 class="text-xl font-bold text-zinc-950 dark:text-white">Datos recolectados</h2>
+        <p>Nombre, correo, organización, área o rol, sistemas de interés y modalidad de adopción. El teléfono y la ciudad no se piden en este formulario.</p>
+        <h2 class="text-xl font-bold text-zinc-950 dark:text-white">Autorización</h2>
+        <p>Al marcar la casilla del formulario autorizas el tratamiento para las finalidades descritas, conforme a la Ley 1581 de 2012 y el Decreto 1377 de 2013.</p>
+        <h2 class="text-xl font-bold text-zinc-950 dark:text-white">Derechos</h2>
+        <p>Puedes conocer, actualizar, rectificar y solicitar la supresión de tus datos, así como revocar la autorización, cuando proceda. Para ejercer habeas data, usa el mismo formulario e indica “solicitud de datos personales” en el campo de rol.</p>
+        <h2 class="text-xl font-bold text-zinc-950 dark:text-white">Conservación y encargados</h2>
+        <p>Los datos se conservan mientras sean necesarios para atender la solicitud comercial y las obligaciones legales aplicables. Si se usan proveedores de correo o de alojamiento, actuarán como encargados bajo instrucciones del responsable.</p>
+        <h2 class="text-xl font-bold text-zinc-950 dark:text-white">Oferta comercial</h2>
+        <p>Esta página no constituye una oferta vinculante de precio. Cualquier propuesta se formaliza por escrito y, si hay contratación, mediante el acuerdo correspondiente.</p>
+        <p><a href="index.html" class="inline-flex text-sm font-semibold text-brand-600 hover:text-brand-700">Volver al inicio</a></p>
+    </main>
+    <footer class="border-t border-zinc-200 dark:border-zinc-800">
+        <div class="max-w-3xl mx-auto px-4 py-8 text-xs text-zinc-500">© 2026 DIO. Todos los derechos reservados.</div>
+    </footer>
+</body>
+</html>

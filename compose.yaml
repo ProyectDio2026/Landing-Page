@@ -1,0 +1,11 @@
+services:
+  landing:
+    build: .
+    container_name: dio_landing
+    ports:
+      - "4173:4173"
+    volumes:
+      - landing_leads:/app/data
+
+volumes:
+  landing_leads:
