@@ -50,10 +50,11 @@ let failed = false;
 try {
   await waitForServer();
   await expectPage("/", "Sistemas EAS que escalan");
+  await expectPage("/", "Ingresar al portal");
   await expectPage("/privacidad", "Política de tratamiento de datos personales");
   await expectPage("/gracias", "Solicitud recibida");
   await expectPage("/robots.txt", "Disallow: /gracias");
-  await expectPage("/sitemap.xml", "/privacidad.html");
+  await expectPage("/sitemap.xml", "/privacidad");
 
   const missing = await fetch(`${base}/no-existe`);
   const missingBody = await missing.text();

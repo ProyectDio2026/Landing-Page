@@ -4,7 +4,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const root = path.join(__dirname, "site");
+// Compilación de Angular con las páginas prerenderizadas (npm run build).
+const root = path.join(__dirname, "dist", "landing", "browser");
 const dataDir = process.env.DATA_DIR || path.join(__dirname, "data");
 const leadsFile = path.join(dataDir, "leads.jsonl");
 const port = Number(process.env.PORT || 4173);
@@ -20,16 +21,28 @@ const mime = {
   ".xml": "application/xml; charset=utf-8",
   ".json": "application/json; charset=utf-8",
   ".ico": "image/x-icon",
+  ".woff2": "font/woff2",
+  ".woff": "font/woff",
+  ".png": "image/png",
 };
 
 const routes = {
   "/": "/index.html",
-  "/privacidad": "/privacidad.html",
-  "/gracias": "/gracias.html",
+  "/privacidad": "/privacidad/index.html",
+  "/privacidad.html": "/privacidad/index.html",
+  "/gracias": "/gracias/index.html",
+  "/gracias.html": "/gracias/index.html",
 };
+const notFoundPage = path.join(root, "404", "index.html");
 
-function send(res, status, body, type = "text/plain; charset=utf-8") {
+if (!fs.existsSync(path.join(root, "index.html"))) {
+  console.error("No hay compilación de la landing. Ejecuta primero: npm run build");
+  process.exit(1);
+}
+
+function send(res, status, body, type = "text/plain; charset=utf-8", extra = {}) {
   res.writeHead(status, {
+    ...extra,
     "Content-Type": type,
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "strict-origin-when-cross-origin",
@@ -118,8 +131,8 @@ const server = http.createServer(async (req, res) => {
   }
 
   fs.readFile(filePath, (err, content) => {
-    if (err) {
-      fs.readFile(path.join(root, "404.html"), (missingErr, notFound) => {
+    if (err || pathname.endsWith("/")) {
+      fs.readFile(notFoundPage, (missingErr, notFound) => {
         if (missingErr) {
           send(res, 404, "Not found");
           return;
@@ -129,7 +142,10 @@ const server = http.createServer(async (req, res) => {
       return;
     }
     const type = mime[path.extname(filePath)] || "application/octet-stream";
-    send(res, 200, content, type);
+    // Los archivos con hash en el nombre nunca cambian: caché de un año.
+    const hashed = /-[A-Z0-9]{8}\.(js|css|woff2?)$/.test(filePath);
+    const cache = hashed ? "public, max-age=31536000, immutable" : "no-cache";
+    send(res, 200, content, type, { "Cache-Control": cache });
   });
 });
 

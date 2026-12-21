@@ -1,22 +1,28 @@
 # DIO Landing Page
 
-Sitio comercial de DIO. Explica la arquitectura empresarial modular por suscripción: ERP, HCM, EAM y FSM, solos o en conjunto, con datos maestros compartidos.
+Sitio comercial de DIO. Explica la arquitectura empresarial modular por suscripción: ERP, HCM, EAM, FSM y CRM, solos o en conjunto, con datos maestros compartidos.
 
 La landing es un sitio de marketing independiente de los frontends operativos (`CRM-Front`, `HCM-Front`). Comparte la marca DIO.
+
+## Tecnología
+
+Angular 19 + Tailwind CSS 3, el mismo stack de `HCM-Front` y `CRM-Front`. Las páginas se **prerenderizan** al compilar (`outputMode: "static"`): cada ruta sale como HTML completo, bueno para SEO y para la primera carga. `serve.mjs` sirve esa compilación y recibe los leads.
+
+Colores de la marca (tomados del logo): violeta `brand` (#6A35D9) y cian `accent` (#03BFD4), definidos en `tailwind.config.cjs`.
+
+El botón «Ingresar» lleva al portal de login (`src/app/config.ts`, por defecto `http://localhost:3000/login`).
 
 ## Arranque
 
 ```bash
-node serve.mjs
+npm install
+npm run build   # compila y prerenderiza en dist/landing/browser
+npm start       # node serve.mjs → http://localhost:4173
 ```
 
-También:
+Para desarrollar con recarga en vivo: deja `npm start` corriendo (para `/api/leads`) y en otra terminal `npm run dev` → http://localhost:4300.
 
-```bash
-npm start
-```
-
-Abre http://localhost:4173.
+Desde `Login`, `./scripts/dev-up.sh` también compila y levanta la landing junto con el resto del stack.
 
 Rutas públicas:
 
@@ -39,7 +45,7 @@ Antes de publicar en producción, conecta ese destino a la bandeja comercial y c
 npm test
 ```
 
-El smoke test levanta el servidor, recorre las páginas públicas y envía un lead de prueba.
+`npm test` compila la landing; luego el smoke test levanta el servidor, recorre las páginas públicas y envía un lead de prueba.
 
 ## Docker
 

@@ -1,7 +1,5 @@
-.git
-.github
-data
 node_modules
-tools
-README.md
-compose.yaml
+dist
+.angular
+data
+.git
