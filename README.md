@@ -54,3 +54,10 @@ docker compose up --build
 ```
 
 La aplicación queda en http://localhost:4173.
+
+## Despliegue en Netlify
+
+`netlify.toml` ya trae todo: compila con `npm run build` y publica `dist/landing/browser`.
+
+- El botón «Ingresar» apunta al portal en Render (`src/environments/environment.ts`). Para trabajar en local: `npm run build:local` o `npm run dev`, que apuntan a `http://localhost:3000`.
+- El formulario de contacto lo atiende la función `netlify/functions/leads.mjs`, que guarda cada interesado en Supabase (tabla `landing.leads`, se crea sola). En Netlify define `LANDING_DATABASE_URL` (sin contraseña) y `LANDING_DATABASE_PASSWORD`.
